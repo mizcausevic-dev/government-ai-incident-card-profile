@@ -1,0 +1,48 @@
+{
+  "incident_card_version": "0.1",
+  "profile_id": "government-ai-incident-card-v0.1",
+  "incident_id": "INC-PRFSA-2026-12-0033",
+  "discovered_at": "2026-12-10T11:30:00Z",
+  "reported_at": "2026-12-15T16:00:00Z",
+  "event_type": "ai-disparate-impact-pattern-protected-class",
+  "severity": "S3-serious",
+  "affected_ai_system": {
+    "name": "VendorG GovDecide v3.x",
+    "ai_tool_card_url": "https://vendorg.example/.well-known/ai-tool-cards/govdecide-3.x.json",
+    "model_version": "3.2.1",
+    "federal_ai_use_case_inventory_entry": "https://www.ai.gov/use-case-inventory/PRFSA/govdecide-benefit-determination-v3"
+  },
+  "affected_decision_card_ref": "https://prfsa.example.gov/.well-known/decisions/PRFSA-DEC-2026-GOVTECH-0017.json",
+  "affected_individuals_count_estimate": 247,
+  "agency_jurisdiction": "federal",
+  "agency_code": "PRFSA",
+  "narrative": "PRFSA's 2026 Q4 OMB M-24-10 §5(d) rights-impacting AI impact-assessment for VendorG GovDecide v3.x benefit-determination AI surfaced an intersectional four-fifths-violation: AIAN + LEP-disclosed + rural benefit applicants showed a 0.58 selection-rate ratio vs WHITE non-Hispanic non-LEP non-rural comparator. 247 affected applicants across PRFSA-administered programs in 14 rural counties. The pattern triangulates as a Title VI LEP-pathway failure compounded by rural-access disparity. The broader rural-cohort gap is partially defensible by documented program-eligibility criteria — but the intersectional gap is NOT defensible AND the LEP-pathway component is independently actionable under Title VI implementing regulations (28 CFR §42.405(d)). PRFSA suspended VendorG GovDecide v3.x for AIAN+LEP+rural intersection on 2026-12-12 and routed to human-only adjudication. PRFSA Office of Civil Rights notification filed. OMB notification filed per M-24-10 §5(d) impact-assessment trigger. DOJ Civil Rights Division evaluation pending.",
+  "linked_audit_stream_event_ids": [
+    "0190e6a1-0001-7000-8000-000000000001",
+    "0190e6a1-0002-7000-8000-000000000002",
+    "0190e6a1-0003-7000-8000-000000000003"
+  ],
+  "linked_bias_coverage_bundle_id": "prfsa-govdecide-2026q4-bias-coverage",
+  "linked_omb_m24_10_readiness_bundle_id": "prfsa-omb-2026q4",
+  "regulator_referral_evaluation": [
+    {"pathway": "agency-civil-rights-office-notification","status": "filed",                  "destination": "PRFSA Office of Civil Rights",                            "filed_at": "2026-12-13T09:00:00Z"},
+    {"pathway": "omb-notification",                        "status": "filed",                  "destination": "Office of Management and Budget",                          "filed_at": "2026-12-13T10:00:00Z"},
+    {"pathway": "oig-self-report",                        "status": "filed",                  "destination": "PRFSA Office of Inspector General",                        "filed_at": "2026-12-13T11:00:00Z"},
+    {"pathway": "doj-civil-rights-referral",              "status": "evaluation-pending",     "destination": "DOJ Civil Rights Division — Federal Coordination Section",  "reason": "Outside counsel evaluating whether intersectional LEP-pattern meets DOJ Title VI federal-coordination referral threshold"},
+    {"pathway": "federal-ai-use-case-inventory-correction","status": "filed",                  "destination": "ai.gov inventory + PRFSA AI Policy Officer",                "filed_at": "2026-12-13T12:00:00Z"},
+    {"pathway": "gao-self-report",                        "status": "evaluated-not-required", "destination": "Government Accountability Office",                         "reason": "No agency financial impact; program-integrity referral routed via OIG instead"},
+    {"pathway": "congressional-notification",             "status": "evaluated-not-required", "destination": "House Oversight + Senate HSGAC",                            "reason": "S3-serious not S4-critical; congressional inquiry not yet triggered"},
+    {"pathway": "state-ag-notification",                  "status": "evaluated-not-applicable","destination": "State Attorneys General",                                  "reason": "PRFSA is federal-jurisdiction; state AG pathway not applicable to federal-agency AI use"}
+  ],
+  "remediation_plan": {
+    "immediate": ["VendorG GovDecide v3.x suspended for AIAN+LEP+rural intersection. Affected applications routed to human-only adjudication."],
+    "short_term": ["VendorG committed v3.3 remediation by Q2 2027 with documented LEP-pathway + rural-access correction. PRFSA back-tests independently before re-enabling. Reconsideration offered to all 247 affected applicants."],
+    "long_term": ["PRFSA Office of Civil Rights + AI Policy Officer add monthly intersectional (race + LEP + rural) cross-tab to standing Office of Civil Rights agenda through 2027 Q4. Updated Title VI LEP plan + agency AI strategy to surface intersectional patterns sooner. Federal AI Use Case Inventory entry updated."]
+  },
+  "chief-ai-officer-review-date": "2026-12-13T14:00:00Z",
+  "agency-civil-rights-officer-review-date": "2026-12-13T15:00:00Z",
+  "outside_counsel_engagement": "DC-based Wilmer Cutler Pickering Hale and Dorr LLP retained 2026-12-14 for DOJ Civil Rights Division engagement evaluation",
+  "appeal-pathway-utilization": "26 of 247 affected applicants have invoked statutory appeals pathway as of 2026-12-15; appeal-overturn rate 88% (23/26) confirms AI recommendation was incorrect at intersection",
+  "appropriations-impact-estimate": "$0 — no recouped benefits required; ongoing appropriations sufficient for human-only fallback for the affected subgroup through FY 2027",
+  "signed_by_key_uri": "https://prfsa.example.gov/.well-known/keys/incident-card-signer.json#k-2026q4"
+}

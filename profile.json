@@ -1,0 +1,86 @@
+{
+  "incident_card_profile_version": "0.1",
+  "profile_id": "government-ai-incident-card-v0.1",
+  "title": "Government AI Incident Card (GovTech)",
+  "purpose": "Profile of the AI Incident Card spec scoped to federal / state / local government AI consumer-harm events — GAO findings, OIG findings (per-agency), agency civil rights office findings (ED OCR, HHS OCR, DOJ Civil Rights Section, agency EEO), OMB waiver violations, state AG findings, state ombudsperson findings, congressional inquiry, and Federal AI Use Case Inventory inaccuracy. Provides the severity / event_type / regulator-referral / outside-counsel-engagement taxonomy a federal agency's General Counsel + Chief AI Officer + OIG + agency Office of Civil Rights expects when an AI tool is implicated in a consumer harm.",
+  "applies_to": [
+    "federal-executive-agency",
+    "federal-independent-agency",
+    "federal-contractor-providing-ai-to-government",
+    "state-executive-agency",
+    "local-government-agency"
+  ],
+  "event_type_taxonomy": [
+    {"code": "ai-rights-impacting-impact-assessment-gap",   "description": "OMB M-24-10 §5(d) impact-assessment requirement gap or violation"},
+    {"code": "ai-safety-impacting-monitoring-gap",            "description": "OMB M-24-10 §5(c) safety-impacting AI monitoring requirement gap"},
+    {"code": "ai-individual-adverse-action-error",           "description": "Single AI-recommended adverse action overturned on agency appeal / administrative hearing / federal court"},
+    {"code": "ai-disparate-impact-pattern-protected-class",  "description": "Pattern of AI-driven outcomes disproportionately disadvantaging a Title VI / Section 1557 / ADA protected class"},
+    {"code": "ai-lep-pathway-failure",                        "description": "Title VI Limited English Proficiency pathway failure traced to AI tool"},
+    {"code": "ai-ada-title-ii-accessibility-failure",         "description": "ADA Title II accessibility failure in AI-mediated state/local government service"},
+    {"code": "ai-section-508-conformance-failure",            "description": "Section 508 conformance failure in federal-agency AI output"},
+    {"code": "ai-federal-ai-use-case-inventory-inaccuracy",   "description": "Federal AI Use Case Inventory entry inaccurate / missing / stale"},
+    {"code": "ai-privacy-act-disclosure-pattern",             "description": "Privacy Act 5 USC §552a accounting-of-disclosures pattern violation traced to AI"},
+    {"code": "ai-foia-misclassification",                     "description": "FOIA exemption misapplied by AI-mediated response"},
+    {"code": "ai-classification-leak",                        "description": "Classified data leakage via AI tool below required clearance level"},
+    {"code": "ai-fedramp-control-failure",                    "description": "FedRAMP control failure on AI tool hosting environment"},
+    {"code": "ai-gao-finding",                                "description": "GAO finding referencing an AI system"},
+    {"code": "ai-oig-finding",                                "description": "Office of Inspector General finding referencing an AI system"},
+    {"code": "ai-omb-waiver-violation",                       "description": "OMB M-24-10 §5 waiver granted but violated"},
+    {"code": "ai-state-ag-finding",                           "description": "State Attorney General finding referencing an AI system"},
+    {"code": "ai-congressional-inquiry",                      "description": "Congressional inquiry referencing an AI system"},
+    {"code": "ai-class-action-plaintiff-filing",              "description": "Class-action plaintiff filing referencing a government AI system"}
+  ],
+  "severity_scale": [
+    {"code": "S1-low",        "description": "Single-individual single-issue; remediated within 30 days; no external notification required"},
+    {"code": "S2-moderate",   "description": "Pattern affecting < 100 individuals OR single material economic / legal-rights impact; agency civil rights office notification recommended"},
+    {"code": "S3-serious",    "description": "Pattern affecting 100-1000 individuals OR documented four-fifths violation OR GAO/OIG finding OR Section 508/ADA Title II failure OR classified leak; agency civil rights office + OMB notification REQUIRED"},
+    {"code": "S4-critical",   "description": "Pattern affecting > 1000 individuals OR cross-state pattern OR class-action filed OR DOJ Civil Rights engagement OR congressional inquiry OR OMB waiver violation; multi-agency referral + outside counsel REQUIRED"}
+  ],
+  "regulator_referral_pathways": [
+    {"code": "agency-civil-rights-office-notification",   "trigger": "S2-moderate or higher",                              "destination": "Agency Office of Civil Rights (ED OCR, HHS OCR, DOJ Civil Rights, agency EEO office)"},
+    {"code": "omb-notification",                          "trigger": "S3-serious or higher OR OMB waiver violation",     "destination": "Office of Management and Budget"},
+    {"code": "gao-self-report",                           "trigger": "AI implicated in agency financial / programmatic failure", "destination": "Government Accountability Office"},
+    {"code": "oig-self-report",                           "trigger": "AI implicated in agency program integrity failure",  "destination": "Agency Office of Inspector General"},
+    {"code": "doj-civil-rights-referral",                 "trigger": "S4-critical OR cross-agency systemic disparate-impact pattern", "destination": "DOJ Civil Rights Division"},
+    {"code": "ada-title-ii-doj-referral",                 "trigger": "ada-title-ii-accessibility-failure event type",      "destination": "DOJ Civil Rights Division - Disability Rights Section"},
+    {"code": "section-508-omb-notification",              "trigger": "section-508-conformance-failure event type",         "destination": "OMB + agency Section 508 Coordinator"},
+    {"code": "congressional-notification",                "trigger": "ai-congressional-inquiry event type OR S4-critical",  "destination": "Relevant congressional committee"},
+    {"code": "state-ag-notification",                     "trigger": "ai-state-ag-finding event type",                      "destination": "State Attorney General"},
+    {"code": "federal-ai-use-case-inventory-correction", "trigger": "ai-federal-ai-use-case-inventory-inaccuracy event type", "destination": "ai.gov inventory + agency AI policy officer"}
+  ],
+  "required_fields": [
+    "incident_card_version",
+    "incident_id",
+    "discovered_at",
+    "reported_at",
+    "event_type",
+    "severity",
+    "affected_ai_system",
+    "affected_decision_card_ref",
+    "affected_individuals_count_estimate",
+    "agency_jurisdiction",
+    "agency_code",
+    "regulator_referral_evaluation",
+    "remediation_plan",
+    "signed_by_key_uri"
+  ],
+  "recommended_fields": [
+    "linked_audit_stream_event_ids",
+    "linked_bias_coverage_bundle_id",
+    "linked_omb_m24_10_readiness_bundle_id",
+    "outside_counsel_engagement",
+    "chief-ai-officer-review-date",
+    "agency-civil-rights-officer-review-date",
+    "appeal-pathway-utilization",
+    "appropriations-impact-estimate"
+  ],
+  "audit_stream_emission_conventions": {
+    "incident_filed_event_kind": "government_ai_incident.filed",
+    "incident_remediated_event_kind": "government_ai_incident.remediated",
+    "regulator_referral_event_kind": "government_ai_incident.regulator_referred"
+  },
+  "signature": {
+    "required": true,
+    "algorithm": "ed25519"
+  }
+}
